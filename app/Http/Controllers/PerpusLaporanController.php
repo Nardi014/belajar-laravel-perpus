@@ -6,31 +6,56 @@ use App\Models\Buku;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 
-class PerpusLaporanController extends Controller
-{
-    private function ambilDataBuku($status = 'Semua')
+class PerpusLaporanController extends Controller{   
+     private function ambilDataBuku($status = 'Semua', $cari = '', $urut = 'kode_asc')
     {
+         // Whitelist sorting untuk mencegah SQL Injection pada ORDER BY
+         $opsiUrut = [
+            'kode_asc'   => ['kode_buku', 'asc'],
+            'judul_asc'  => ['judul_buku', 'asc'],
+            'judul_desc' => ['judul_buku', 'desc'],
+            'stok_asc'   => ['stok', 'asc'],
+            'stok_desc'  => ['stok', 'desc'],
+            ];
+            if (!array_key_exists($urut, $opsiUrut)) {
+                $urut = 'kode_asc';       
+                 }       
+                
         $query = Buku::query();
+         if ($status === 'Tersedia') {
+             $query->where('stok', '>', 0);
+             } elseif ($status === 'Habis') {
+                 $query->where('stok', '<=', 0);               
+                 }
 
-        if ($status === 'Tersedia') {
-            $query->where('stok', '>', 0);
-        } elseif ($status === 'Habis') {
-            $query->where('stok', '<=', 0);
-        }
-
-        return $query->orderBy('kode_buku', 'asc')->get();
-    }
+                 // Pencarian aman dengan Eloquent Parameter Binding (anti SQL Injection)
+                 if ($cari !== '') {
+                     $query->where(function ($q) use ($cari) {
+                        $q->where('kode_buku', 'like', "%{$cari}%")
+                         ->orWhere('judul_buku', 'like', "%{$cari}%")
+                         ->orWhere('penulis', 'like', "%{$cari}%");
+                          });
+                          }
+                          
+                          [$kolomUrut, $arahUrut] = $opsiUrut[$urut];
+                          return $query->orderBy($kolomUrut, $arahUrut)->get();
+                          }
 
     public function index(Request $request)
     {
         $status = $request->query('status', 'Semua');
-        $daftarBuku = $this->ambilDataBuku($status);
-        $totalStok = $daftarBuku->sum('stok');
+        $cari   = trim((string) $request->query('cari', ''));
+        $urut   = $request->query('urut', 'kode_asc');
+
+        $daftarBuku = $this->ambilDataBuku($status, $cari, $urut);
+        $totalStok  = $daftarBuku->sum('stok');
 
         return view('perpus_laporan', [
-            'daftar_buku' => $daftarBuku,
+            'daftar_buku'  => $daftarBuku,
             'status_aktif' => $status,
-            'total_stok' => $totalStok,
+            'total_stok'   => $totalStok,
+            'cari'         => $cari,
+            'urut'         => $urut,
         ]);
     }
 
