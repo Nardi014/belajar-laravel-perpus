@@ -39,6 +39,14 @@
                 <option value="Tersedia" {{ $status_aktif == 'Tersedia' ? 'selected' : '' }}>Tersedia (Stok &gt; 0)</option>
                 <option value="Habis" {{ $status_aktif == 'Habis' ? 'selected' : '' }}>Habis (Stok = 0)</option>
             </select>
+            <input type="text" name="cari" value="{{ $cari ?? '' }}" placeholder="Cari kode, judul, penulis..." style="padding: 6px;">
+             <select name="urut">
+                 <option value="kode_asc" {{ ($urut ?? '') === 'kode_asc' ? 'selected' : '' }}>Kode (A-Z)</option>
+                 <option value="judul_asc" {{ ($urut ?? '') === 'judul_asc' ? 'selected' : '' }}>Judul (A-Z)</option>
+                 <option value="judul_desc" {{ ($urut ?? '') === 'judul_desc' ? 'selected' : '' }}>Judul (Z-A)</option>
+                 <option value="stok_asc" {{ ($urut ?? '') === 'stok_asc' ? 'selected' : '' }}>Stok Terkecil</option>
+                 <option value="stok_desc" {{ ($urut ?? '') === 'stok_desc' ? 'selected' : '' }}>Stok Terbesar</option>
+             </select>
             <button type="submit" class="btn b-filter">Filter</button>
         </form>
 
@@ -49,6 +57,11 @@
             <button onclick="window.print()" class="btn b-print">Cetak Langsung</button>
         </div>
     </div>
+    @if(!empty($cari))
+         <p style="font-size: 13px; color: #555; margin-bottom: 10px;">
+             Hasil pencarian untuk: <strong>{{ $cari }}</strong>
+         </p>
+     @endif
 
     <table>
         <thead>
