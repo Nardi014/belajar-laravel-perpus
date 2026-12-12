@@ -5,6 +5,9 @@ use App\Http\Controllers\LaboratoriumController;
 use App\Http\Controllers\PerpusAuthController;
 use App\Http\Controllers\PerpusPinjamController;
 use App\Http\Controllers\PerpusLaporanController;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\NilaiAkademikController;
+use App\Http\Controllers\LaporanController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -51,4 +54,37 @@ Route::prefix('perpus')->group(function () {
             return '<h3>Halaman Peminjaman Buku (Khusus Anggota)</h3><p>Akses diterima.</p><a href="/perpus/dashboard">Kembali</a>';
         })->middleware('role:anggota');
     });
+});
+   // === LATIHAN PERTEMUAN 14: PORTAL AKADEMIK MULTI-ROLE ===
+   Route::get('/register', [AuthController::class, 'tampilRegister']);
+   Route::post('/register', [AuthController::class, 'prosesRegister']);
+   Route::get('/login', [AuthController::class, 'tampilLogin'])->name('login');
+   Route::post('/login', [AuthController::class, 'prosesLogin']);
+
+   Route::middleware('auth')->group(function () {
+    Route::get('/dashboard', [AuthController::class, 'dashboard']);
+    Route::post('/logout', [AuthController::class, 'logout']);
+
+    Route::get('/panel-admin', function () {
+        return "<h1>Panel Ruang Server Admin</h1><p>Halo Admin! Kamu memiliki hak akses penuh di halaman ini.</p><a href='/dashboard'>Kembali ke Dashboard</a>";
+    })->middleware('role:admin');
+
+    Route::get('/krs-mahasiswa', function () {
+        return "<h1>Halaman Pengisian KRS Mahasiswa</h1><p>Silakan pilih mata kuliah sesuai peminatan kamu semester ini.</p><a href='/dashboard'>Kembali ke Dashboard</a>";
+    })->middleware('role:mahasiswa');
+});
+   // === LATIHAN PERTEMUAN 15: KONSUMEN RESTFUL API MAHASISWA ===
+   Route::get('/client_mahasiswa', function () {
+    return view('client_mahasiswa');
+});
+  // === LATIHAN PERTEMUAN 16: KALKULATOR IP & ERROR HANDLING ===
+  Route::prefix('uji-nilai')->group(function () {
+    Route::get('/', [NilaiAkademikController::class, 'index']);
+    Route::get('/hitung/{nim}', [NilaiAkademikController::class, 'hitungIp']);
+});
+  // === LATIHAN PERTEMUAN 17: LAPORAN KAS HIMPUNAN ===
+  Route::prefix('laporan')->group(function () {
+    Route::get('/', [LaporanController::class, 'index']);
+    Route::get('/pdf', [LaporanController::class, 'exportPdf']);
+    Route::get('/excel', [LaporanController::class, 'exportExcel']);
 });
