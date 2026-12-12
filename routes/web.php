@@ -8,6 +8,7 @@ use App\Http\Controllers\PerpusLaporanController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\NilaiAkademikController;
 use App\Http\Controllers\LaporanController;
+use App\Http\Controllers\KeamananController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -89,6 +90,11 @@ Route::prefix('perpus')->group(function () {
     Route::get('/excel', [LaporanController::class, 'exportExcel']);
 });
   // === LATIHAN PERTEMUAN 18: HALAMAN KONTAK KAMPUS ===
-  Route::get('/kontak', function () {
+   Route::get('/kontak', function () {
     return view('kontak');
+});
+  // === LATIHAN PERTEMUAN 19: LAB KEAMANAN WEB (XSS & SQL INJECTION) ===
+  Route::prefix('lab-keamanan')->group(function () {
+    Route::get('/', [KeamananController::class, 'index']);
+    Route::post('/komentar', [KeamananController::class, 'simpanKomentar']);
 });
