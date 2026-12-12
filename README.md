@@ -17,3 +17,46 @@ Proyek praktikum Pemrograman Web 2 menggunakan Laravel 13, MySQL (Laragon), dan 
 3. Salin `.env.example` menjadi `.env`, atur koneksi database `belajar_laravel`, lalu jalankan `php artisan key:generate`
 4. Jalankan migrasi: `php artisan migrate`
 5. Jalankan server lokal: `php artisan serve`
+
+# Sistem E-Perpustakaan & Praktikum Pemrograman Web 2 (Laravel)
+
+Repositori ini berisi proyek aplikasi **E-Perpustakaan** beserta rangkaian **Latihan Praktikum Pertemuan 13 sampai 19** menggunakan framework Laravel, MySQL (Eloquent ORM), dan Blade Templating.
+
+## Teknologi yang Digunakan
+
+- PHP & Laravel
+- MySQL & Eloquent ORM
+- Blade Templating
+- RESTful API & Fetch API
+- Barryvdh Laravel DomPDF (Export PDF)
+- PHPUnit / Artisan Feature Testing
+
+## Fitur Utama Proyek E-Perpustakaan
+
+| Modul | Fitur | URL Pengujian |
+| :--- | :--- | :--- |
+| Pertemuan 13 | Manajemen Laboratorium | `/laboratorium` |
+| Pertemuan 14 | Autentikasi (Register, Login, Dashboard & Logout) | `/perpus/register`, `/perpus/login`, `/perpus/dashboard` |
+| Pertemuan 15 | Katalog Buku berbasis Web Client & RESTful API | `/perpus/katalog-api` |
+| Pertemuan 16 | Cek Peminjaman Buku (Error Handling & Automated Testing) | `/perpus/cek-pinjam/{kode}` |
+| Pertemuan 17 | Laporan Perpustakaan (Preview/Download PDF & Export Excel) | `/perpus/laporan` |
+
+## Daftar Latihan Pertemuan 14 - 19
+
+| Pertemuan | Materi Latihan | URL / Perintah Pengujian |
+| :--- | :--- | :--- |
+| Pertemuan 14 | Portal Akademik Multi-Role (Admin & Mahasiswa) | `/register`, `/login`, `/dashboard`, `/panel-admin`, `/krs-mahasiswa` |
+| Pertemuan 15 | RESTful API Data Mahasiswa & Web Client | `/api/mahasiswa`, `/client-mahasiswa` |
+| Pertemuan 16 | Kalkulator IP Mahasiswa (Try-Catch, Debug, Custom 404 & Test) | `/uji-nilai` |
+| Pertemuan 17 | Laporan Kas Himpunan Mahasiswa (Filter, PDF, CSV & Print) | `/laporan` |
+| Pertemuan 18 | Alur Kerja Git (Branch `fitur-kontak`, Merge ke `main` & Push) | `/kontak` |
+| Pertemuan 19 | Laboratorium Keamanan Web (Anti-SQL Injection & Anti-XSS) | `/lab-keamanan` |
+
+## Cara Menjalankan Proyek
+
+1. Salin file konfigurasi `.env.example` menjadi `.env` lalu sesuaikan koneksi database MySQL.
+2. Instal dependensi proyek dengan perintah `composer install`.
+3. Generate application key dengan perintah `php artisan key:generate`.
+4. Jalankan migrasi database dengan perintah `php artisan migrate`.
+5. Jalankan server lokal dengan perintah `php artisan serve`.
+6. Jalankan seluruh pengujian otomatis dengan perintah `php artisan test`
