@@ -88,3 +88,7 @@ Route::prefix('perpus')->group(function () {
     Route::get('/pdf', [LaporanController::class, 'exportPdf']);
     Route::get('/excel', [LaporanController::class, 'exportExcel']);
 });
+  // === LATIHAN PERTEMUAN 18: HALAMAN KONTAK KAMPUS ===
+  Route::get('/kontak', function () {
+    return view('kontak');
+});
